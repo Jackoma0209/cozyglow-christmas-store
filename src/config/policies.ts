@@ -44,7 +44,12 @@ export const POLICY_DOCUMENTS: Record<PolicyKey, PolicyDocument> = {
       },
       {
         heading: "6. Who We Are",
-        text: "TODO (Jack to supply): [Trading name / registered address / company number / VAT number — to be supplied]. No company name, address or VAT number has been invented here. Contact for all privacy questions is concierge@cozyglowhome.com.",
+        // TODO (Jack): replace this with the real trading name,
+        // registered address, company number and VAT number —
+        // none of those have been supplied yet, so nothing is
+        // invented here. This is the customer-facing wording
+        // shown until then; it must not read like an internal note.
+        text: "CozyGlow™ Home Aromatics — full trading name, registered address, company number and VAT number will be published here shortly. Contact for all privacy questions is concierge@cozyglowhome.com.",
       },
     ],
   },
@@ -56,7 +61,7 @@ export const POLICY_DOCUMENTS: Record<PolicyKey, PolicyDocument> = {
     sections: [
       {
         heading: "1. Seasonal Dispatch & Fulfillment",
-        text: "Orders ship with full online tracking and typically arrive in 8–12 business days via Royal Mail / Evri Tracked (UK) or USPS / Tracked Holiday Courier (US), or 6–10 business days with Priority dispatch. We do not guarantee a Christmas delivery date: order by Wed 9 Dec 2026 for standard delivery before Christmas, or by Thu 10 Dec 2026 with Priority dispatch. Orders placed after those dates may arrive after Christmas.",
+        text: "Orders ship with full online tracking and typically arrive in 8–12 business days via Royal Mail / Evri Tracked (UK) or USPS / Tracked Holiday Courier (US), or 6–10 business days with Priority dispatch. We do not guarantee a Christmas delivery date: order by Mon 7 Dec 2026 for standard delivery before Christmas, or by Wed 9 Dec 2026 with Priority dispatch. Orders placed after those dates may arrive after Christmas.",
       },
       {
         heading: "2. Product Usage & Safety",
@@ -64,7 +69,11 @@ export const POLICY_DOCUMENTS: Record<PolicyKey, PolicyDocument> = {
       },
       {
         heading: "3. Pricing & Bundles",
-        text: "Promotional bundle savings apply automatically. The savings % shown is calculated per currency from the listed price versus the compare-at price (for example, the single unit is 38% off in GBP and 33% off in USD). TODO (Jack): confirm whether displayed prices include UK VAT — Stripe Checkout does not itemise VAT, so this is not assumed anywhere on the store.",
+        // TODO (Jack): confirm whether displayed prices include UK
+        // VAT. Until that is confirmed, the store does not claim
+        // prices include VAT — the customer-facing text below
+        // simply states the price charged, with no VAT claim made.
+        text: "Promotional bundle savings apply automatically. The savings % shown is calculated per currency from the listed price versus the compare-at price (for example, the single unit is 38% off in GBP and 33% off in USD). The price shown is the price charged at checkout; if you need a VAT receipt for your order, contact concierge@cozyglowhome.com.",
       },
       {
         heading: "4. Governing Law",
@@ -72,7 +81,11 @@ export const POLICY_DOCUMENTS: Record<PolicyKey, PolicyDocument> = {
       },
       {
         heading: "5. Who We Are",
-        text: "TODO (Jack to supply): [Trading name / registered address / company number / VAT number — to be supplied]. No company name, address or VAT number has been invented here.",
+        // TODO (Jack): replace this with the real trading name,
+        // registered address, company number and VAT number —
+        // none of those have been supplied yet, so nothing is
+        // invented here.
+        text: "CozyGlow™ Home Aromatics — full trading name, registered address, company number and VAT number will be published here shortly.",
       },
     ],
   },
@@ -96,7 +109,14 @@ export const POLICY_DOCUMENTS: Record<PolicyKey, PolicyDocument> = {
       },
       {
         heading: "4. Who Pays Return Postage",
-        text: "TODO (Jack to confirm): who pays return postage has not been decided yet, so no return-postage policy is stated here. Damaged or faulty arrivals are always replaced free of charge — see section 2 above. This section must be completed before the store is promoted as having a full returns policy.",
+        // TODO (Jack): decide who pays return postage and state it
+        // here. Until then, the customer-facing text below makes no
+        // claim either way — postage is confirmed when a return is
+        // arranged. Damaged or faulty arrivals are always replaced
+        // free of charge (section 2). This section must be
+        // completed before the store is promoted as having a full
+        // returns policy.
+        text: "Return postage is confirmed with you when you contact us to arrange a return. Damaged or faulty arrivals are always replaced free of charge — see section 2 above.",
       },
       {
         heading: "5. Governing Law",

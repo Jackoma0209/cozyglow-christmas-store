@@ -595,7 +595,7 @@ export const FAQS: FaqItem[] = [
   {
     question: "How fast is shipping and what if I want to return it?",
     answer:
-      "All orders ship with full online tracking and arrive in 8–12 business days with standard delivery, or 6–10 business days with Priority dispatch. We do not guarantee a Christmas delivery date: order by Wed 9 Dec 2026 for standard delivery before Christmas, or by Thu 10 Dec 2026 with Priority dispatch. Orders placed after those dates may arrive after Christmas. The estimated arrival window for an order placed today is shown at the top of the page and in the buy box. Every order is backed by our 30-Day Money-Back Holiday Guarantee.",
+      "All orders ship with full online tracking and arrive in 8–12 business days with standard delivery, or 6–10 business days with Priority dispatch. We do not guarantee a Christmas delivery date: order by Mon 7 Dec 2026 for standard delivery before Christmas, or by Wed 9 Dec 2026 with Priority dispatch. Orders placed after those dates may arrive after Christmas. The estimated arrival window for an order placed today is shown at the top of the page and in the buy box. Every order is backed by our 30-Day Money-Back Holiday Guarantee.",
   },
   {
     question: "What will I need to use it on Christmas Day?",

@@ -158,15 +158,15 @@ export function Footer({ onOpenPolicy }: FooterProps) {
       <div className="border-t border-white/10 px-4 sm:px-6 py-5">
         <div className="max-w-7xl mx-auto space-y-3 text-xs text-cream-200/65">
           <p className="leading-relaxed">
-            <span className="font-bold text-cream-200">
-              Who we are — TODO (Jack to supply):
-            </span>{" "}
-            [Trading name / registered address / company number / VAT
-            number — to be supplied]. Until this is filled in, the store
-            does not publish a company name, address or VAT number, and
-            none has been invented here. Contact:{" "}
-            {PRODUCT_CONFIG.supportEmail}. These terms are governed by the
-            laws of England &amp; Wales.
+            {/* TODO (Jack): replace with the real trading name,
+                registered address, company number and VAT number —
+                none of those have been supplied yet, so nothing is
+                invented here. */}
+            <span className="font-bold text-cream-200">Who we are:</span>{" "}
+            CozyGlow™ Home Aromatics — full trading name, registered
+            address, company number and VAT number will be published
+            here shortly. Contact: {PRODUCT_CONFIG.supportEmail}. These
+            terms are governed by the laws of England &amp; Wales.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
           <p>
