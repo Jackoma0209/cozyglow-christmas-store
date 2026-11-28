@@ -24,9 +24,16 @@ import {
   ORDER_BUMP,
   PRODUCT_CONFIG,
   formatMoney,
+  getBundleBadge,
   getBundlePricing,
+  getMaxBundleSavingsPercent,
   getOrderBumpPrice,
 } from "@/config/product";
+import {
+  getDeliveryStatus,
+  getPriorityDeliveryWindow,
+  getStandardDeliveryWindow,
+} from "@/lib/delivery";
 import { CottageVisual } from "./CottageVisual";
 import { TrustBadges } from "./TrustBadges";
 import { cn } from "@/lib/utils";
@@ -74,6 +81,9 @@ export function HeroProductBuyBox({
     BUNDLE_TIERS.find((b) => b.id === selectedBundleId) ?? BUNDLE_TIERS[1];
   const bundlePricing = getBundlePricing(selectedBundle, currency);
   const bumpPricing = getOrderBumpPrice(currency);
+  const deliveryStatus = getDeliveryStatus();
+  const standardWindow = getStandardDeliveryWindow();
+  const priorityWindow = getPriorityDeliveryWindow();
   const totalAmount =
     bundlePricing.price + (includeOrderBump ? bumpPricing.price : 0);
 
@@ -273,11 +283,11 @@ export function HeroProductBuyBox({
 
           {/* RIGHT COLUMN: High-Converting Buy Box */}
           <div className="lg:col-span-6 space-y-5">
-            {/* Social Proof Star Badge & Live Stock Indicator */}
+            {/* Customer stories link & honest availability */}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <a
                 href="#reviews"
-                aria-label={`Rated ${PRODUCT_CONFIG.rating} out of 5 based on ${PRODUCT_CONFIG.reviewCount.toLocaleString("en-US")} verified reviews — jump to reviews`}
+                aria-label="Read customer stories — jump to reviews"
                 className="inline-flex items-center gap-2 rounded-full bg-white border border-pine-900/10 px-3.5 py-1.5 shadow-sm hover:border-pine-900/30 transition-colors"
               >
                 <div className="flex items-center gap-0.5 text-amber-500" aria-hidden="true">
@@ -286,19 +296,24 @@ export function HeroProductBuyBox({
                   ))}
                 </div>
                 <span className="text-xs font-bold text-pine-950">
-                  {PRODUCT_CONFIG.rating}/5
+                  Customer stories
                 </span>
                 <span className="text-xs text-pine-700 font-medium">
-                  ({PRODUCT_CONFIG.reviewCount.toLocaleString("en-US")}+ Verified Holiday Shoppers)
+                  (6 stories from early buyers)
                 </span>
               </a>
 
-              <div className="inline-flex items-center gap-2 rounded-full bg-crimson-600/10 border border-crimson-600/25 px-3 py-1.5 text-xs font-bold text-crimson-700">
+              <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-600/25 px-3 py-1.5 text-xs font-bold text-emerald-800">
                 <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-crimson-600 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-crimson-600" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-600 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
                 </span>
-                Only {currencyMeta.stockCount} cottages left in this Holiday Batch
+                In stock
+                {deliveryStatus.mode === "standard"
+                  ? " — order by Wed 9 Dec for Christmas delivery"
+                  : deliveryStatus.mode === "priority-only"
+                    ? " — Priority only for Christmas delivery"
+                    : " — delivery in 8–12 business days"}
               </div>
             </div>
 
@@ -314,10 +329,18 @@ export function HeroProductBuyBox({
                 <Truck className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />
                 <span>
                   <span className="text-pine-950 underline decoration-amber-400/80 underline-offset-2">
-                    Tracked Pre-Christmas Delivery ({currencyMeta.deliveryEta})
+                    Tracked delivery — order today, arrives {standardWindow.label}
                   </span>{" "}
-                  via {currencyMeta.courierLabel}
+                  ({currencyMeta.deliveryEta}) via {currencyMeta.courierLabel}.
+                  Priority dispatch arrives {priorityWindow.label}.
+                  {deliveryStatus.mode !== "standard" &&
+                    " Standard delivery can no longer be relied on before Christmas."}
                 </span>
+              </p>
+              <p className="text-xs font-semibold text-pine-700">
+                What you&rsquo;ll need: 3× AAA batteries (not included) + water.
+                Essential oils sold separately — add 3–5 drops of water-soluble
+                oil if you want scented mist.
               </p>
             </div>
 
@@ -328,7 +351,7 @@ export function HeroProductBuyBox({
                   1. Choose Your Holiday Bundle
                 </span>
                 <span className="text-xs font-semibold text-crimson-700">
-                  Up to 56% Off Seasonal Batch
+                  Up to {getMaxBundleSavingsPercent(currency)}% Off Seasonal Batch
                 </span>
               </div>
 
@@ -349,20 +372,18 @@ export function HeroProductBuyBox({
                           : "border-pine-900/15 bg-white/80 hover:border-pine-900/35"
                       )}
                     >
-                      {tier.badge && (
-                        <span
-                          className={cn(
-                            "absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider shadow-sm",
-                            tier.isPopular
-                              ? "bg-crimson-700 text-white"
-                              : tier.isBestValue
-                              ? "bg-pine-900 text-amberGlow-300"
-                              : "bg-cream-200 text-pine-900"
-                          )}
-                        >
-                          {tier.badge}
-                        </span>
-                      )}
+                      <span
+                        className={cn(
+                          "absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider shadow-sm",
+                          tier.isPopular
+                            ? "bg-crimson-700 text-white"
+                            : tier.isBestValue
+                            ? "bg-pine-900 text-amberGlow-300"
+                            : "bg-cream-200 text-pine-900"
+                        )}
+                      >
+                        {getBundleBadge(tier, currency)}
+                      </span>
 
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-start gap-3">
@@ -485,8 +506,7 @@ export function HeroProductBuyBox({
               >
                 <Lock className="w-4 h-4 text-amberGlow-300 shrink-0" aria-hidden="true" />
                 <span>
-                  Claim My CozyGlow™ Now — Tracked Holiday Delivery (
-                  {formatMoney(totalAmount, currency)})
+                  Add to Bag — {formatMoney(totalAmount, currency)}
                 </span>
               </button>
 

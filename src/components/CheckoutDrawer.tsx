@@ -21,9 +21,11 @@ import {
   PRODUCT_CONFIG,
   formatMoney,
   getBundlePricing,
+  getBundleSavingsPercent,
   getOrderBumpPrice,
   getStandardShippingFee,
 } from "@/config/product";
+import { getStandardDeliveryWindow } from "@/lib/delivery";
 import { CottageVisual } from "./CottageVisual";
 import { TrustBadges } from "./TrustBadges";
 import { cn } from "@/lib/utils";
@@ -136,7 +138,7 @@ export function CheckoutDrawer({
       className="fixed inset-0 z-50 flex justify-end bg-black/55 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
-      aria-label="CozyGlow Checkout Bag"
+      aria-label="CozyGlow Bag"
       onClick={onClose}
     >
       <div
@@ -149,10 +151,11 @@ export function CheckoutDrawer({
             <Sparkles className="w-5 h-5 text-amberGlow-300 shrink-0" aria-hidden="true" />
             <div>
               <h2 className="font-serif text-lg font-bold leading-none">
-                Your Holiday Express Bag
+                Your Holiday Bag
               </h2>
               <p className="text-[11px] text-amberGlow-300 mt-1 font-medium">
-                Tracked Pre-Christmas Delivery • {currencyMeta.deliveryEta}
+                Tracked delivery — arrives{" "}
+                {getStandardDeliveryWindow().label} ({currencyMeta.deliveryEta})
               </p>
             </div>
           </div>
@@ -169,17 +172,17 @@ export function CheckoutDrawer({
 
         {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
-          {/* Express Shipping Progress Bar */}
+          {/* Shipping Progress Bar */}
           <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 space-y-2">
             <div className="flex items-center gap-2 text-xs font-bold text-emerald-900">
               <Truck className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />
               {activeBundle.freeShipping ? (
                 <span>
-                  Unlocked! FREE Tracked Express Holiday Shipping Included
+                  Unlocked! FREE Tracked Holiday Shipping Included
                 </span>
               ) : (
                 <span>
-                  Upgrade to 2x or 3x Bundle to unlock FREE Tracked Express Shipping
+                  Upgrade to 2x or 3x Bundle to unlock FREE Tracked Holiday Shipping
                 </span>
               )}
             </div>
@@ -197,7 +200,7 @@ export function CheckoutDrawer({
 
           {/* Currency Switch Inside Drawer */}
           <div className="flex items-center justify-between text-xs font-semibold text-pine-800">
-            <span>Checkout Currency:</span>
+            <span>Currency:</span>
             <div
               role="group"
               aria-label="Checkout currency"
@@ -285,7 +288,7 @@ export function CheckoutDrawer({
                         : "bg-cream-50 text-pine-900 border-pine-900/15 hover:border-pine-900/35"
                     )}
                   >
-                    {tier.quantity}x ({tier.savingsPercent}% Off)
+                    {tier.quantity}x ({getBundleSavingsPercent(tier, currency)}% Off)
                   </button>
                 ))}
               </div>

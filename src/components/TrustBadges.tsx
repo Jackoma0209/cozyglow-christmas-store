@@ -57,26 +57,11 @@ function PaymentBadgeRow({ compact = false }: { compact?: boolean }) {
         </span>
       </span>
 
-      {/* Apple Pay */}
-      <span
-        aria-label="Apple Pay"
-        className={cn(
-          pillBase,
-          "bg-pine-950 border-pine-950 text-white gap-1"
-        )}
-      >
-        <svg
-          width={compact ? 9 : 10}
-          height={compact ? 11 : 12}
-          viewBox="0 0 14 17"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path d="M11.62 9.02c-.02-1.93 1.58-2.86 1.65-2.9-.9-1.31-2.3-1.49-2.8-1.51-1.18-.12-2.32.7-2.92.7-.61 0-1.54-.68-2.53-.66-1.3.02-2.5.76-3.17 1.92-1.36 2.36-.35 5.85.97 7.76.65.94 1.42 1.99 2.43 1.95.98-.04 1.35-.63 2.53-.63 1.18 0 1.52.63 2.54.61 1.05-.02 1.71-.95 2.35-1.89.74-1.08 1.04-2.13 1.06-2.19-.02-.01-2.09-.8-2.11-3.16ZM9.66 3.3c.54-.65.9-1.56.8-2.47-.78.03-1.72.52-2.28 1.17-.5.57-.94 1.49-.82 2.37.87.07 1.76-.44 2.3-1.07Z" />
-        </svg>
-        <span aria-hidden="true">Pay</span>
-      </span>
-
+      {/* NOTE: Apple Pay, Google Pay and PayPal were removed on 28 Nov
+          2026 — a live Stripe Checkout test offered Card, Revolut Pay,
+          Klarna, Amazon Pay and Onelink, with no Apple Pay, Google Pay
+          or PayPal visible. Only list a method here once Stripe
+          actually offers it at checkout. */}
       {/* Amex (hidden in compact checkout drawer to prevent awkward wrapping) */}
       {!compact && (
         <span
@@ -114,6 +99,28 @@ function PaymentBadgeRow({ compact = false }: { compact?: boolean }) {
           aria-hidden="true"
         />
         <span aria-hidden="true">link</span>
+      </span>
+
+      {/* Revolut Pay — offered by Stripe Checkout in the 28 Nov 2026 live test */}
+      <span
+        aria-label="Revolut Pay"
+        className={cn(
+          pillBase,
+          "bg-white border-pine-900/15 text-pine-950"
+        )}
+      >
+        <span aria-hidden="true">Revolut Pay</span>
+      </span>
+
+      {/* Amazon Pay — offered by Stripe Checkout in the 28 Nov 2026 live test */}
+      <span
+        aria-label="Amazon Pay"
+        className={cn(
+          pillBase,
+          "bg-white border-pine-900/15 text-pine-950"
+        )}
+      >
+        <span aria-hidden="true">Amazon Pay</span>
       </span>
     </div>
   );
@@ -176,7 +183,7 @@ export function TrustBadges({
       {
         icon: Lock,
         title: "256-Bit SSL Secure Checkout",
-        subtitle: "Encrypted Stripe & Apple Pay",
+        subtitle: "Encrypted Stripe Checkout",
       },
       {
         icon: ShieldCheck,
@@ -296,7 +303,7 @@ export function TrustBadges({
         <PaymentBadgeRow />
         <p className="text-[11px] font-medium text-pine-800 flex items-center justify-center gap-1.5 text-center">
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0" aria-hidden="true" />
-          <span>Guaranteed Safe &amp; Encrypted Checkout</span>
+          <span>Safe &amp; Encrypted Checkout</span>
         </p>
       </div>
     </div>

@@ -181,9 +181,13 @@ export async function POST(req: NextRequest) {
               amount: standardShippingAmount,
               currency,
             },
+            // NOTE: no "Pre-Christmas" promise in the display name —
+            // delivery is 8–12 business days and the site now states
+            // the real cut-offs (Wed 9 Dec standard, Thu 10 Dec
+            // Priority) instead of guaranteeing Christmas arrival.
             display_name: bundle.freeShipping
-              ? "Free Tracked Pre-Christmas Delivery (8–12 Business Days)"
-              : "Tracked Pre-Christmas Delivery (8–12 Business Days)",
+              ? "Free Tracked Delivery (8–12 Business Days)"
+              : "Tracked Delivery (8–12 Business Days)",
             delivery_estimate: {
               minimum: { unit: "business_day", value: 8 },
               maximum: { unit: "business_day", value: 12 },

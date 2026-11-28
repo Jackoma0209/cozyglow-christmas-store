@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { AlertTriangle, Droplets, ShieldCheck, Sparkles, VolumeX, Wind } from "lucide-react";
+import { AlertTriangle, Droplets, Play, ShieldCheck, Sparkles, VolumeX, Wind } from "lucide-react";
 
 export function VisualDemoSection() {
   return (
@@ -111,6 +111,29 @@ export function VisualDemoSection() {
               </a>
             </div>
           </div>
+        </div>
+
+        {/* Video slot — PLACEHOLDER ONLY.
+            Jack does not have the product in hand, so no real mist
+            footage exists yet. This is a clearly labelled empty slot:
+            do NOT embed a competitor video here, do NOT rebrand
+            supplier footage as CozyGlow's, and do NOT generate a fake
+            video. Replace this box with a real <video> of the actual
+            CozyGlow cottage misting once Jack has the product and
+            films it. */}
+        <div className="rounded-3xl border-2 border-dashed border-amberGlow-400/50 bg-white/5 p-6 sm:p-8 text-center space-y-3">
+          <div className="mx-auto w-14 h-14 rounded-full bg-amberGlow-400/15 border border-amberGlow-400/40 flex items-center justify-center">
+            <Play className="w-6 h-6 text-amberGlow-300" aria-hidden="true" />
+          </div>
+          <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">
+            Watch it in action — real video coming soon
+          </h3>
+          <p className="text-sm text-cream-200/80 max-w-xl mx-auto leading-relaxed">
+            There is no video here yet. The photos above are stills, not
+            footage of mist in motion. A real video of the CozyGlow™
+            cottage puffing mist from its chimney will be added here as
+            soon as the product is in hand and filmed.
+          </p>
         </div>
       </div>
     </section>

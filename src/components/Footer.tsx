@@ -56,7 +56,21 @@ export function Footer({ onOpenPolicy }: FooterProps) {
             </li>
             <li>
               <a href="#reviews" className="hover:text-white transition-colors">
-                Verified Shopper Reviews
+                Customer Stories
+              </a>
+            </li>
+            <li>
+              <a
+                href={`mailto:${PRODUCT_CONFIG.supportEmail}`}
+                className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                Contact Us — {PRODUCT_CONFIG.supportEmail}
+              </a>
+            </li>
+            <li>
+              <a href="#benefits" className="hover:text-white transition-colors">
+                About CozyGlow™
               </a>
             </li>
           </ul>
@@ -142,14 +156,29 @@ export function Footer({ onOpenPolicy }: FooterProps) {
       </div>
 
       <div className="border-t border-white/10 px-4 sm:px-6 py-5">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream-200/65">
+        <div className="max-w-7xl mx-auto space-y-3 text-xs text-cream-200/65">
+          <p className="leading-relaxed">
+            <span className="font-bold text-cream-200">
+              Who we are — TODO (Jack to supply):
+            </span>{" "}
+            [Trading name / registered address / company number / VAT
+            number — to be supplied]. Until this is filled in, the store
+            does not publish a company name, address or VAT number, and
+            none has been invented here. Contact:{" "}
+            {PRODUCT_CONFIG.supportEmail}. These terms are governed by the
+            laws of England &amp; Wales.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
           <p>
-            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> CozyGlow™ Home Aromatics. All rights reserved.
+            ©{" "}
+            <span suppressHydrationWarning>{new Date().getFullYear()}</span>{" "}
+            CozyGlow™ Home Aromatics. All rights reserved.
           </p>
           <p className="inline-flex items-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
             Protected by 256-Bit SSL &amp; 30-Day Money-Back Guarantee
           </p>
+          </div>
         </div>
       </div>
     </footer>
