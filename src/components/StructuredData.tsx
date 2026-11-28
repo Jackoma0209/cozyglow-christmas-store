@@ -119,13 +119,11 @@ export function StructuredData({ currency, siteUrl }: StructuredDataProps) {
             };
           }),
         },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: PRODUCT_CONFIG.rating,
-          reviewCount: PRODUCT_CONFIG.reviewCount,
-          bestRating: 5,
-          worstRating: 1,
-        },
+        // NOTE: no aggregateRating is published — the "4.9/5 from
+        // 1,428 verified reviews" claim was unverifiable. The 6
+        // customer stories below are kept as individual reviews only.
+        // TODO (Jack): re-add aggregateRating once real, verifiable
+        // reviews exist on a named platform.
         review: REVIEWS.map((review) => ({
           "@type": "Review",
           author: {

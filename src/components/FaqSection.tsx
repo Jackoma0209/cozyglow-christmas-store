@@ -8,6 +8,7 @@ import {
   FAQS,
   PRODUCT_CONFIG,
 } from "@/config/product";
+import { getStandardDeliveryWindow } from "@/lib/delivery";
 import { cn } from "@/lib/utils";
 
 interface FaqSectionProps {
@@ -84,7 +85,8 @@ export function FaqSection({ currency, onClaimNow }: FaqSectionProps) {
                 <span className="text-amberGlow-300 font-semibold">
                   {currencyMeta.courierLabel}
                 </span>{" "}
-                ({currencyMeta.deliveryEta}). If you aren&rsquo;t completely enchanted by the chimney mist glow, email{" "}
+                ({currencyMeta.deliveryEta}) — an order placed today arrives{" "}
+                {getStandardDeliveryWindow().label}. If you aren&rsquo;t completely enchanted by the chimney mist glow, email{" "}
                 <span className="underline">{PRODUCT_CONFIG.supportEmail}</span> for a hassle-free refund.
               </p>
             </div>

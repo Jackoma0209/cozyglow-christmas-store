@@ -1,5 +1,19 @@
 "use client";
 
+/**
+ * Ad / analytics pixels — OFF by default.
+ *
+ * Nothing fires unless BOTH conditions hold:
+ * 1. The visitor has chosen "Accept All" in the cookie banner, and
+ * 2. the matching Vercel env var is set (no IDs are hardcoded here):
+ *    - NEXT_PUBLIC_META_PIXEL_ID (Meta/Facebook Pixel)
+ *    - NEXT_PUBLIC_TIKTOK_PIXEL_ID (TikTok Pixel)
+ *    - NEXT_PUBLIC_GA_MEASUREMENT_ID (Google Analytics 4)
+ * TODO (Jack): supply the real pixel IDs in Vercel (Production) and
+ * redeploy. Until then no pixel fires and ad campaigns cannot be
+ * optimised or retargeted. Do not invent or paste in a placeholder ID.
+ */
+
 import React, { useEffect, useState } from "react";
 import Script from "next/script";
 import {

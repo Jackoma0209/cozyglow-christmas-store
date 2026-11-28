@@ -25,8 +25,10 @@ import {
   getBundlePricing,
   getOrderBumpPrice,
   getOrderReferenceFromSessionId,
+  getPostPurchaseUpsellDiscountBadge,
   getStandardShippingFee,
 } from "@/config/product";
+import { getStandardDeliveryWindow } from "@/lib/delivery";
 import { CottageVisual } from "@/components/CottageVisual";
 import { trackPurchase } from "@/lib/analytics";
 
@@ -300,7 +302,8 @@ function SuccessContent() {
               <Truck className="w-5 h-5 text-crimson-700 shrink-0" />
               <div className="text-xs sm:text-sm">
                 <p className="font-bold text-pine-950">
-                  Estimated Arrival: {currencyMeta.deliveryEta}
+                  Estimated Arrival: {getStandardDeliveryWindow().label} (
+                  {currencyMeta.deliveryEta})
                 </p>
                 <p className="text-pine-700">
                   Courier: {currencyMeta.courierLabel}
@@ -432,7 +435,7 @@ function SuccessContent() {
             <div className="md:col-span-8 space-y-4">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-crimson-700 text-white px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider">
                 <Gift className="w-3.5 h-3.5 text-amberGlow-300" />
-                {POST_PURCHASE_UPSELL.discountBadge}
+                {getPostPurchaseUpsellDiscountBadge(currency)}
               </span>
 
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-white leading-snug">

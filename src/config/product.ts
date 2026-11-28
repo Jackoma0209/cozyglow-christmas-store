@@ -8,7 +8,6 @@ export interface CurrencyMeta {
   warehouseLabel: string;
   courierLabel: string;
   deliveryEta: string;
-  stockCount: number;
 }
 
 export interface BundleTier {
@@ -21,8 +20,10 @@ export interface BundleTier {
   compareAtGbp: number;
   priceUsd: number;
   compareAtUsd: number;
-  savingsPercent: number;
-  badge?: string;
+  // NOTE: savings % is never stored here — it is computed per currency
+  // from price vs compareAt (see getBundleSavingsPercent below). The
+  // old single `savingsPercent` field was wrong for USD: the single
+  // unit is $59.95 vs $89.95 = 33%, not the GBP 38%.
   isPopular?: boolean;
   isBestValue?: boolean;
   freeShipping: boolean;
@@ -48,7 +49,8 @@ export interface PostPurchaseUpsellConfig {
   compareAtGbp: number;
   priceUsd: number;
   compareAtUsd: number;
-  discountBadge: string;
+  // discountBadge is computed per currency — see
+  // getPostPurchaseUpsellDiscountBadge() below.
   bullets: string[];
 }
 
@@ -121,7 +123,6 @@ export const CURRENCIES: Record<CurrencyCode, CurrencyMeta> = {
     warehouseLabel: "Tracked Holiday Dispatch",
     courierLabel: "Royal Mail / Evri Tracked Delivery",
     deliveryEta: "8–12 business days",
-    stockCount: 14,
   },
   usd: {
     code: "usd",
@@ -131,7 +132,6 @@ export const CURRENCIES: Record<CurrencyCode, CurrencyMeta> = {
     warehouseLabel: "Tracked Holiday Dispatch",
     courierLabel: "USPS / Tracked Holiday Courier",
     deliveryEta: "8–12 business days",
-    stockCount: 14,
   },
 };
 
@@ -181,16 +181,18 @@ export const PRODUCT_CONFIG = {
   productTitle:
     "CozyGlow™ — Nordic Christmas Cottage Aroma Diffuser & Chimney Humidifier",
   shortProductName: "CozyGlow™ Christmas Cottage Diffuser",
-  rating: 4.9,
-  reviewCount: 1428,
+  // NOTE: no aggregate rating / review count is published any more.
+  // The "4.9/5 from 1,428 verified reviews" claim was unverifiable
+  // (only 6 stories are shown, all 5 stars, no external platform).
+  // Customer stories are kept in REVIEWS below and labelled as such.
+  // TODO (Jack): only re-add an aggregate rating once it comes from
+  // real, verifiable orders on a named review platform.
   valueProposition:
     "Cordless snowy winter cottage humidifier that puffs gentle aromatic mist directly out of the chimney while casting a warm fireplace LED glow through frosted cottage windows — zero messy wires.",
-  urgencyBar: {
-    countdownInitialSeconds: 4 * 3600 + 18 * 60 + 42,
-    prefix: "Order within",
-    suffix:
-      "for Guaranteed Pre-Christmas Tracked Delivery — Last Batch Before December Cutoff",
-  },
+  // NOTE: the old urgency bar (a 4h18m42s countdown that reset every
+  // day, plus "Guaranteed Pre-Christmas" / "Only 14 cottages left")
+  // has been removed. Delivery cut-offs and estimates now live in
+  // src/lib/delivery.ts and are computed from the real calendar.
   references: {
     walmartUrl:
       "https://www.walmart.com/ip/Christmas-House-Aroma-Diffuser-USB-Powered-Christmas-Cottage-Humidifier-Chimney-Mist-Effect-Warm-LED-Lights-Snowy-Village-Tabletop-Decoration-Holiday/21213809128",
@@ -223,13 +225,11 @@ export const BUNDLE_TIERS: BundleTier[] = [
     compareAtGbp: 64.95,
     priceUsd: 59.95,
     compareAtUsd: 89.95,
-    savingsPercent: 38,
-    badge: "Save 38%",
     freeShipping: false,
     includes: [
       "1x CozyGlow™ Nordic Cottage Diffuser (Red-Roof Edition)",
       "100% Cordless Design (3× AAA Batteries — Zero Messy Cords)",
-      "Tracked Pre-Christmas Delivery (8–12 Business Days)",
+      "Tracked Holiday Delivery (8–12 Business Days)",
     ],
   },
   {
@@ -242,34 +242,30 @@ export const BUNDLE_TIERS: BundleTier[] = [
     compareAtGbp: 129.9,
     priceUsd: 89.95,
     compareAtUsd: 179.9,
-    savingsPercent: 50,
-    badge: "MOST POPULAR • SAVE 50%",
     isPopular: true,
     freeShipping: true,
     includes: [
       "2x CozyGlow™ Nordic Cottage Diffusers (Red-Roof Edition)",
       "100% Cordless Placement Anywhere in Your Home",
-      "FREE Tracked Pre-Christmas Shipping",
+      "FREE Tracked Holiday Shipping",
     ],
   },
   {
     id: "triple",
     name: '"Full Winter Village" 3x Cottage Collector Set',
     shortLabel: "3x Unique Cottage Styles",
-    tagline: "All 3 collector styles: Red-Roof Cottage, Holly Manor & Snowy Bow",
+    tagline: "All 3 collector styles: Red-Roof Cottage, Holly Manor & Snowy Bough",
     quantity: 3,
     priceGbp: 84.95,
     compareAtGbp: 194.85,
     priceUsd: 119.95,
     compareAtUsd: 269.85,
-    savingsPercent: 56,
-    badge: "BEST VALUE • SAVE 56%",
     isBestValue: true,
     freeShipping: true,
     includes: [
-      "3x CozyGlow™ Diffusers (Red-Roof, Holly Manor & Snowy Bow)",
+      "3x CozyGlow™ Diffusers (Red-Roof, Holly Manor & Snowy Bough)",
       "100% Cordless Mantel Village — Zero Trailing Wires",
-      "FREE Tracked Pre-Christmas Shipping",
+      "FREE Tracked Holiday Shipping",
     ],
   },
 ];
@@ -297,11 +293,13 @@ export const POST_PURCHASE_UPSELL: PostPurchaseUpsellConfig = {
   compareAtGbp: 64.95,
   priceUsd: 39.95,
   compareAtUsd: 89.95,
-  discountBadge: "54% POST-CHECKOUT VIP SAVINGS",
+  // NOTE: the discount % is computed per currency, not stored here.
+  // GBP is 29.95 vs 64.95 = 54%; USD is 39.95 vs 89.95 = 56%.
+  // See getPostPurchaseUpsellDiscountBadge() below.
   bullets: [
     "1x Additional CozyGlow™ Nordic Cottage Diffuser",
     "100% Cordless 3× AAA design — place anywhere with zero wires",
-    "FREE Tracked Pre-Christmas Shipping included",
+    "FREE Tracked Holiday Shipping included",
   ],
 };
 
@@ -309,10 +307,10 @@ export const GALLERY_SLIDES: GallerySlide[] = [
   {
     id: "chimney-mist",
     label: "01",
-    shortTitle: "Chimney Mist in Action",
+    shortTitle: "Chimney Mist, Up Close",
     caption:
-      "Hypnotic cool micro-mist curls gently out of the snow-dusted brick chimney for 6–8 hours.",
-    badge: "Live Steam Effect",
+      "Cool micro-mist curls gently out of the snow-dusted brick chimney for 6–8 hours. Photo — real video coming soon.",
+    badge: "Photo — Video Coming Soon",
     scene: "chimney",
     imageSrc: "/images/products/01-chimney-mist-hero.jpg",
   },
@@ -597,7 +595,12 @@ export const FAQS: FaqItem[] = [
   {
     question: "How fast is shipping and what if I want to return it?",
     answer:
-      "All orders ship with full online tracking and arrive in 8–12 business days — comfortably in time for Christmas. Every order is backed by our 30-Day Money-Back Holiday Guarantee.",
+      "All orders ship with full online tracking and arrive in 8–12 business days with standard delivery, or 6–10 business days with Priority dispatch. We do not guarantee a Christmas delivery date: order by Wed 9 Dec 2026 for standard delivery before Christmas, or by Thu 10 Dec 2026 with Priority dispatch. Orders placed after those dates may arrive after Christmas. The estimated arrival window for an order placed today is shown at the top of the page and in the buy box. Every order is backed by our 30-Day Money-Back Holiday Guarantee.",
+  },
+  {
+    question: "What will I need to use it on Christmas Day?",
+    answer:
+      "You will need 3× AAA batteries (not included), clean water for the 200ml tank, and — if you want scented mist — water-soluble essential oil (sold separately). The cottage itself, with its cordless design and warm LED glow, works with plain water alone.",
   },
 ];
 
@@ -618,6 +621,71 @@ export function getBundlePricing(
     compareAt,
     perUnit: Number((price / bundle.quantity).toFixed(2)),
   };
+}
+
+/**
+ * Savings % is always computed from price vs compareAt for the
+ * currency being shown — never hardcoded. Verified 28 Nov 2026:
+ * single GBP 39.95/64.95 = 38%, single USD 59.95/89.95 = 33%;
+ * double 50% in both currencies; triple 56% in both currencies;
+ * order bump GBP 62% / USD 59%; post-purchase upsell GBP 54% / USD 56%.
+ */
+export function getSavingsPercent(price: number, compareAt: number): number {
+  if (compareAt <= 0 || price >= compareAt) return 0;
+  return Math.round((1 - price / compareAt) * 100);
+}
+
+export function getBundleSavingsPercent(
+  bundle: BundleTier,
+  currency: CurrencyCode
+): number {
+  const { price, compareAt } = getBundlePricing(bundle, currency);
+  return getSavingsPercent(price, compareAt);
+}
+
+export function getBundleBadge(
+  bundle: BundleTier,
+  currency: CurrencyCode
+): string {
+  const pct = getBundleSavingsPercent(bundle, currency);
+  if (bundle.isPopular) return `MOST POPULAR • SAVE ${pct}%`;
+  if (bundle.isBestValue) return `BEST VALUE • SAVE ${pct}%`;
+  return `Save ${pct}%`;
+}
+
+export function getMaxBundleSavingsPercent(
+  currency: CurrencyCode
+): number {
+  return Math.max(
+    ...BUNDLE_TIERS.map((tier) => getBundleSavingsPercent(tier, currency))
+  );
+}
+
+export function getOrderBumpSavingsPercent(
+  currency: CurrencyCode
+): number {
+  const { price, compareAt } = getOrderBumpPrice(currency);
+  return getSavingsPercent(price, compareAt);
+}
+
+export function getPostPurchaseUpsellSavingsPercent(
+  currency: CurrencyCode
+): number {
+  const price =
+    currency === "gbp"
+      ? POST_PURCHASE_UPSELL.priceGbp
+      : POST_PURCHASE_UPSELL.priceUsd;
+  const compareAt =
+    currency === "gbp"
+      ? POST_PURCHASE_UPSELL.compareAtGbp
+      : POST_PURCHASE_UPSELL.compareAtUsd;
+  return getSavingsPercent(price, compareAt);
+}
+
+export function getPostPurchaseUpsellDiscountBadge(
+  currency: CurrencyCode
+): string {
+  return `${getPostPurchaseUpsellSavingsPercent(currency)}% POST-CHECKOUT VIP SAVINGS`;
 }
 
 export function getOrderBumpPrice(currency: CurrencyCode): {

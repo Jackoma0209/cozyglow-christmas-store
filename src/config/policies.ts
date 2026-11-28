@@ -28,7 +28,7 @@ export const POLICY_DOCUMENTS: Record<PolicyKey, PolicyDocument> = {
       },
       {
         heading: "2. Payment Security",
-        text: "We never store raw card numbers on our servers. All transactions are processed over PCI-DSS Level 1 compliant TLS encryption via Stripe Checkout, Apple Pay, Link, and Klarna.",
+        text: "We never store raw card numbers on our servers. All transactions are processed over PCI-DSS Level 1 compliant TLS encryption via Stripe Checkout. The payment methods Stripe actually offers at checkout are card, Klarna, Revolut Pay, Amazon Pay, Link and Onelink (verified 28 Nov 2026). Apple Pay, Google Pay and PayPal are not currently offered and are not claimed anywhere on the store.",
       },
       {
         heading: "3. Email Communications & Newsletter (Resend)",
@@ -42,6 +42,10 @@ export const POLICY_DOCUMENTS: Record<PolicyKey, PolicyDocument> = {
         heading: "5. Your UK & EU Data Rights",
         text: `Under UK GDPR and EU data protection law, you have the right to request access to, correction of, or deletion of your personal data, and to withdraw marketing or cookie consent at any time. Email ${PRODUCT_CONFIG.supportEmail} and our concierge team will respond promptly.`,
       },
+      {
+        heading: "6. Who We Are",
+        text: "TODO (Jack to supply): [Trading name / registered address / company number / VAT number — to be supplied]. No company name, address or VAT number has been invented here. Contact for all privacy questions is concierge@cozyglowhome.com.",
+      },
     ],
   },
   terms: {
@@ -52,15 +56,23 @@ export const POLICY_DOCUMENTS: Record<PolicyKey, PolicyDocument> = {
     sections: [
       {
         heading: "1. Seasonal Dispatch & Fulfillment",
-        text: "Orders ship with full online tracking and typically arrive in 8–12 business days via Royal Mail / Evri Tracked (UK) or USPS / Tracked Holiday Courier (US).",
+        text: "Orders ship with full online tracking and typically arrive in 8–12 business days via Royal Mail / Evri Tracked (UK) or USPS / Tracked Holiday Courier (US), or 6–10 business days with Priority dispatch. We do not guarantee a Christmas delivery date: order by Wed 9 Dec 2026 for standard delivery before Christmas, or by Thu 10 Dec 2026 with Priority dispatch. Orders placed after those dates may arrive after Christmas.",
       },
       {
         heading: "2. Product Usage & Safety",
-        text: "CozyGlow™ Nordic Christmas Cottage Diffusers are cordless and require 3× AAA batteries (not included), operated with clean water and optional water-soluble essential oils. Always place on a flat, stable surface.",
+        text: "CozyGlow™ Nordic Christmas Cottage Diffusers are cordless and require 3× AAA batteries (not included), operated with clean water and optional water-soluble essential oils (sold separately). Always place on a flat, stable surface.",
       },
       {
         heading: "3. Pricing & Bundles",
-        text: "Promotional bundle savings (up to 56% off) apply automatically while current holiday batch inventory lasts.",
+        text: "Promotional bundle savings apply automatically. The savings % shown is calculated per currency from the listed price versus the compare-at price (for example, the single unit is 38% off in GBP and 33% off in USD). TODO (Jack): confirm whether displayed prices include UK VAT — Stripe Checkout does not itemise VAT, so this is not assumed anywhere on the store.",
+      },
+      {
+        heading: "4. Governing Law",
+        text: "These terms, and any dispute arising from them, are governed by the laws of England & Wales.",
+      },
+      {
+        heading: "5. Who We Are",
+        text: "TODO (Jack to supply): [Trading name / registered address / company number / VAT number — to be supplied]. No company name, address or VAT number has been invented here.",
       },
     ],
   },
@@ -80,7 +92,15 @@ export const POLICY_DOCUMENTS: Record<PolicyKey, PolicyDocument> = {
       },
       {
         heading: "3. Fast Refund Turnaround",
-        text: "Approved refunds are credited back to your original payment method (card, Apple Pay, Link, or Klarna) within 3–5 business days.",
+        text: "Approved refunds are credited back to your original payment method (card, Link, or Klarna) within 3–5 business days.",
+      },
+      {
+        heading: "4. Who Pays Return Postage",
+        text: "TODO (Jack to confirm): who pays return postage has not been decided yet, so no return-postage policy is stated here. Damaged or faulty arrivals are always replaced free of charge — see section 2 above. This section must be completed before the store is promoted as having a full returns policy.",
+      },
+      {
+        heading: "5. Governing Law",
+        text: "This returns policy is governed by the laws of England & Wales.",
       },
     ],
   },

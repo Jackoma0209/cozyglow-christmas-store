@@ -2,8 +2,8 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { BadgeCheck, Camera, Star, ThumbsUp } from "lucide-react";
-import { PRODUCT_CONFIG, REVIEWS, ReviewItem } from "@/config/product";
+import { Camera, Star, ThumbsUp } from "lucide-react";
+import { REVIEWS, ReviewItem } from "@/config/product";
 import { CottageVisual } from "./CottageVisual";
 
 const SCENE_BADGE_MAP: Record<ReviewItem["sceneTone"], string> = {
@@ -35,12 +35,18 @@ export function ReviewsGrid() {
                 ))}
               </div>
               <span className="text-xs font-bold text-pine-950">
-                {PRODUCT_CONFIG.rating}/5 Average Rating ({PRODUCT_CONFIG.reviewCount.toLocaleString("en-US")}+ Reviews)
+                Customer stories — 6 stories from early buyers
               </span>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl font-bold text-pine-950">
-              Loved Across Living Rooms, Bedside Tables &amp; Gift Exchanges
+              What Early Buyers Say
             </h2>
+            <p className="text-sm text-pine-700">
+              These are stories shared by early buyers. They are not
+              verified purchases and there is no aggregate rating yet —
+              that will only be added once real orders can be verified on
+              a named review platform.
+            </p>
           </div>
 
           <a
@@ -141,13 +147,10 @@ export function ReviewsGrid() {
                     <div>
                       <p className="text-xs font-bold text-pine-950 flex items-center gap-1">
                         {review.author}
-                        <span className="inline-flex items-center gap-0.5 text-emerald-700 font-semibold">
-                          <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                          Verified Purchase
-                        </span>
                       </p>
                       <p className="text-[11px] text-pine-700">
-                        {review.location} • {review.bundleBought}
+                        {review.location} • {review.bundleBought} •{" "}
+                        {review.dateLabel}
                       </p>
                     </div>
 

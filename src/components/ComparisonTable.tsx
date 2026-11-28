@@ -22,13 +22,15 @@ export function ComparisonTable() {
         </div>
 
         <div className="overflow-x-auto rounded-3xl border border-pine-900/15 shadow-card-soft">
-          <table className="w-full min-w-[680px] text-left border-collapse">
+          {/* Narrowed from 680px and tightened on mobile so the table
+              needs far less horizontal swiping on a phone. */}
+          <table className="w-full min-w-[560px] text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr className="border-b border-pine-900/10 bg-cream-100">
-                <th className="p-5 text-xs font-bold uppercase tracking-wider text-pine-800 w-[26%]">
+                <th className="p-3 sm:p-5 text-xs font-bold uppercase tracking-wider text-pine-800 w-[26%]">
                   Feature
                 </th>
-                <th className="p-5 bg-pine-900 text-cream-50 w-[28%]">
+                <th className="p-3 sm:p-5 bg-pine-900 text-cream-50 w-[28%]">
                   <div className="flex items-center gap-2">
                     <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amberGlow-400 text-pine-950">
                       <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
@@ -43,13 +45,13 @@ export function ComparisonTable() {
                     </div>
                   </div>
                 </th>
-                <th className="p-5 text-sm font-bold text-pine-900 w-[23%]">
+                <th className="p-3 sm:p-5 text-sm font-bold text-pine-900 w-[23%]">
                   <span className="inline-flex items-center gap-1.5">
                     <Flame className="w-4 h-4 text-crimson-600" aria-hidden="true" />
                     Generic Candles
                   </span>
                 </th>
-                <th className="p-5 text-sm font-bold text-pine-900 w-[23%]">
+                <th className="p-3 sm:p-5 text-sm font-bold text-pine-900 w-[23%]">
                   Plain Plastic Humidifier
                 </th>
               </tr>
@@ -57,8 +59,8 @@ export function ComparisonTable() {
             <tbody className="divide-y divide-pine-900/10 text-sm">
               {COMPARISON_ROWS.map((row) => (
                 <tr key={row.feature} className="hover:bg-cream-50/70 transition-colors">
-                  <td className="p-5 font-bold text-pine-950">{row.feature}</td>
-                  <td className="p-5 bg-pine-900/[0.04] border-x border-pine-900/10 font-semibold text-pine-950">
+                  <td className="p-3 sm:p-5 font-bold text-pine-950">{row.feature}</td>
+                  <td className="p-3 sm:p-5 bg-pine-900/[0.04] border-x border-pine-900/10 font-semibold text-pine-950">
                     <div className="flex items-start gap-2">
                       <span
                         aria-hidden="true"
@@ -69,7 +71,7 @@ export function ComparisonTable() {
                       <span>{row.cozyGlow}</span>
                     </div>
                   </td>
-                  <td className="p-5 text-pine-700">
+                  <td className="p-3 sm:p-5 text-pine-700">
                     <div className="flex items-start gap-2">
                       <span
                         aria-hidden="true"
@@ -80,7 +82,7 @@ export function ComparisonTable() {
                       <span>{row.candles}</span>
                     </div>
                   </td>
-                  <td className="p-5 text-pine-700">
+                  <td className="p-3 sm:p-5 text-pine-700">
                     <div className="flex items-start gap-2">
                       <span
                         aria-hidden="true"
