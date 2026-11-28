@@ -25,9 +25,12 @@ export function UrgencyTopBar({
   onOpenCart,
 }: UrgencyTopBarProps) {
   // Tick once a second so the cut-off countdown stays live. The
-  // countdown is to a real calendar date (Wed 9 Dec 2026 23:59 GMT
-  // for standard delivery, then Thu 10 Dec 2026 23:59 GMT for
+  // countdown is to a real calendar date (Mon 7 Dec 2026 23:59 GMT
+  // for standard delivery, then Wed 9 Dec 2026 23:59 GMT for
   // Priority) — it never resets, unlike the old daily timer.
+  // The cut-off label is rendered from getDeliveryStatus(), never
+  // hardcoded, so the ribbon can never drift from the real dates
+  // in src/lib/delivery.ts again.
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
@@ -50,7 +53,7 @@ export function UrgencyTopBar({
           <span className="inline-flex items-center gap-1.5 font-semibold text-amber-200">
             <Truck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             {status.mode === "standard" && (
-              <>Order by Wed 9 Dec for Christmas delivery</>
+              <>Order by {status.activeCutoffLabel} for Christmas delivery</>
             )}
             {status.mode === "priority-only" && (
               <>Standard delivery can no longer arrive before Christmas</>

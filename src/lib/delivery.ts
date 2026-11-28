@@ -7,16 +7,25 @@
  * order placed on Sat 28 Nov 2026 is estimated to arrive
  * Thu 10 – Wed 16 Dec (standard) and Tue 8 – Mon 14 Dec (priority).
  *
- * Cut-offs (all 23:59 GMT):
- * - Standard: Wed 9 Dec 2026 — the last day a standard order can
- *   still arrive before Christmas (25 Dec).
- * - Priority: Thu 10 Dec 2026 — the last day a Priority order can
- *   still arrive before Christmas.
- * After 10 Dec neither service can be relied on before Christmas,
- * and the site must say so instead of promising Christmas delivery.
+ * Cut-offs (all 23:59 GMT) — verified 28 Nov 2026 by counting
+ * business days backwards from Christmas, EXCLUDING bank holidays:
+ * - Standard: Mon 7 Dec 2026 — an order that day arrives
+ *   Fri 18 – Thu 24 Dec (8–12 business days + 1 handling day).
+ *   The old Wed 9 Dec cut-off was WRONG: a standard order on
+ *   Wed 9 Dec arrives Tue 22 – Wed 30 Dec, i.e. potentially
+ *   AFTER Christmas, so "order by Wed 9 Dec for Christmas
+ *   delivery" promised what the late end of the window could
+ *   not deliver.
+ * - Priority: Wed 9 Dec 2026 — an order that day arrives
+ *   Fri 18 – Thu 24 Dec (6–10 business days + 1 handling day).
+ *   The old Thu 10 Dec cut-off was WRONG for the same reason:
+ *   a Priority order on Thu 10 Dec arrives Mon 21 – Tue 29 Dec.
+ * After Wed 9 Dec neither service can be relied on before
+ * Christmas, and the site must say so instead of promising
+ * Christmas delivery.
  *
- * NOTE: 9 Dec 2026 is a Wednesday (not Tuesday) and 10 Dec 2026 is a
- * Thursday — verified with `date -d`.
+ * NOTE: 7 Dec 2026 is a Monday and 9 Dec 2026 is a Wednesday —
+ * verified with `date -d`.
  */
 
 export const STANDARD_TRANSIT_MIN_DAYS = 8;
@@ -28,18 +37,40 @@ export const PRIORITY_TRANSIT_MAX_DAYS = 10;
 export const HANDLING_BUSINESS_DAYS = 1;
 
 export const STANDARD_DELIVERY_CUTOFF = new Date(
-  Date.UTC(2026, 11, 9, 23, 59, 59)
+  Date.UTC(2026, 11, 7, 23, 59, 59)
 );
 export const PRIORITY_DELIVERY_CUTOFF = new Date(
-  Date.UTC(2026, 11, 10, 23, 59, 59)
+  Date.UTC(2026, 11, 9, 23, 59, 59)
 );
 export const CHRISTMAS_DAY = new Date(Date.UTC(2026, 11, 25));
+
+/**
+ * UK bank holidays that fall inside the Christmas delivery windows.
+ * Christmas Day Fri 25 Dec 2026 and Boxing Day Sat 26 Dec 2026
+ * (observed Mon 28 Dec 2026), plus New Year's Day Fri 1 Jan 2027.
+ * 26 Dec is a Saturday so it is already excluded as a weekend day.
+ * Couriers do not deliver on these days, so counting them as
+ * business days — as the old code did — pushed arrival windows
+ * onto Christmas Day itself and understated the late end by
+ * 1–2 days for orders placed in mid-December.
+ */
+const BANK_HOLIDAYS_UTC = new Set([
+  Date.UTC(2026, 11, 25),
+  Date.UTC(2026, 11, 28),
+  Date.UTC(2027, 0, 1),
+]);
 
 export type DeliveryMode = "standard" | "priority-only" | "after-christmas";
 
 export function isBusinessDay(date: Date): boolean {
   const day = date.getDay();
-  return day !== 0 && day !== 6;
+  if (day === 0 || day === 6) return false;
+  const utcMidnight = Date.UTC(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate()
+  );
+  return !BANK_HOLIDAYS_UTC.has(utcMidnight);
 }
 
 /** Advance `count` business days from `from` (the next business day counts as 1). */
@@ -134,9 +165,9 @@ export function getDeliveryStatus(now: Date = new Date()): DeliveryStatus {
           : null,
     activeCutoffLabel:
       mode === "standard"
-        ? "Wed 9 Dec"
+        ? "Mon 7 Dec"
         : mode === "priority-only"
-          ? "Thu 10 Dec"
+          ? "Wed 9 Dec"
           : null,
   };
 }

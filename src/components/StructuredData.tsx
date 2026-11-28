@@ -4,7 +4,6 @@ import {
   FAQS,
   GALLERY_SLIDES,
   PRODUCT_CONFIG,
-  REVIEWS,
   getBundlePricing,
   getStandardShippingFee,
 } from "@/config/product";
@@ -119,26 +118,18 @@ export function StructuredData({ currency, siteUrl }: StructuredDataProps) {
             };
           }),
         },
-        // NOTE: no aggregateRating is published — the "4.9/5 from
-        // 1,428 verified reviews" claim was unverifiable. The 6
-        // customer stories below are kept as individual reviews only.
-        // TODO (Jack): re-add aggregateRating once real, verifiable
-        // reviews exist on a named platform.
-        review: REVIEWS.map((review) => ({
-          "@type": "Review",
-          author: {
-            "@type": "Person",
-            name: review.author,
-          },
-          name: review.title,
-          reviewBody: review.body,
-          reviewRating: {
-            "@type": "Rating",
-            ratingValue: review.rating,
-            bestRating: 5,
-            worstRating: 1,
-          },
-        })),
+        // NOTE: no aggregateRating AND no individual Review entries
+        // are published. The "4.9/5 from 1,428 verified reviews"
+        // claim was unverifiable, and the 6 customer stories on the
+        // page are just that — stories from early buyers, all 5
+        // stars, with no dates and no external review platform.
+        // Publishing them as schema.org Review markup would present
+        // unverifiable stories as verified reviews to Google, which
+        // is exactly the self-serving-review-markup pattern Google
+        // penalises. The stories stay visible on the page, labelled
+        // as stories. TODO (Jack): re-add aggregateRating and Review
+        // markup only once real, verifiable reviews exist on a named
+        // platform.
       },
       {
         "@type": "FAQPage",

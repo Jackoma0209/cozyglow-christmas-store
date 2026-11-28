@@ -310,7 +310,7 @@ export function HeroProductBuyBox({
                 </span>
                 In stock
                 {deliveryStatus.mode === "standard"
-                  ? " — order by Wed 9 Dec for Christmas delivery"
+                  ? ` — order by ${deliveryStatus.activeCutoffLabel} for Christmas delivery`
                   : deliveryStatus.mode === "priority-only"
                     ? " — Priority only for Christmas delivery"
                     : " — delivery in 8–12 business days"}
