@@ -149,7 +149,7 @@ export function NewsletterCapture({
                 <li className="flex items-start gap-2.5">
                   <Mail className="w-4 h-4 text-amberGlow-300 shrink-0 mt-0.5" aria-hidden="true" />
                   <span>
-                    Priority restock alerts before the December delivery cutoff
+                    Priority restock alerts and early access to new seasonal blends
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
