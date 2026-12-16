@@ -328,13 +328,34 @@ export function HeroProductBuyBox({
               <p className="text-xs font-semibold text-pine-700 flex items-center gap-1.5">
                 <Truck className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />
                 <span>
-                  <span className="text-pine-950 underline decoration-amber-400/80 underline-offset-2">
-                    Tracked delivery — order today, arrives {standardWindow.label}
-                  </span>{" "}
-                  ({currencyMeta.deliveryEta}) via {currencyMeta.courierLabel}.
-                  Priority dispatch arrives {priorityWindow.label}.
-                  {deliveryStatus.mode !== "standard" &&
-                    " Standard delivery can no longer be relied on before Christmas."}
+                  {deliveryStatus.mode === "standard" && (
+                    <>
+                      <span className="text-pine-950 underline decoration-amber-400/80 underline-offset-2">
+                        Tracked delivery — order today, arrives {standardWindow.label}
+                      </span>{" "}
+                      ({currencyMeta.deliveryEta}) via {currencyMeta.courierLabel}.
+                      Priority dispatch arrives {priorityWindow.label}.
+                    </>
+                  )}
+                  {deliveryStatus.mode === "priority-only" && (
+                    <>
+                      <span className="text-pine-950 underline decoration-amber-400/80 underline-offset-2">
+                        Tracked delivery — order today with Priority dispatch, arrives{" "}
+                        {priorityWindow.label}
+                      </span>{" "}
+                      via {currencyMeta.courierLabel}. Standard delivery can no
+                      longer arrive before Christmas.
+                    </>
+                  )}
+                  {deliveryStatus.mode === "after-christmas" && (
+                    <>
+                      <span className="text-pine-950 underline decoration-amber-400/80 underline-offset-2">
+                        Tracked delivery — orders now arrive after Christmas
+                      </span>{" "}
+                      Standard delivery in {currencyMeta.deliveryEta} via{" "}
+                      {currencyMeta.courierLabel}.
+                    </>
+                  )}
                 </span>
               </p>
               <p className="text-xs font-semibold text-pine-700">

@@ -25,7 +25,11 @@ import {
   getOrderBumpPrice,
   getStandardShippingFee,
 } from "@/config/product";
-import { getStandardDeliveryWindow } from "@/lib/delivery";
+import {
+  getDeliveryStatus,
+  getPriorityDeliveryWindow,
+  getStandardDeliveryWindow,
+} from "@/lib/delivery";
 import { CottageVisual } from "./CottageVisual";
 import { TrustBadges } from "./TrustBadges";
 import { cn } from "@/lib/utils";
@@ -82,6 +86,10 @@ export function CheckoutDrawer({
   const bundlePricing = getBundlePricing(activeBundle, currency);
   const bumpPricing = getOrderBumpPrice(currency);
   const currencyMeta = CURRENCIES[currency];
+
+  const deliveryStatus = getDeliveryStatus();
+  const standardWindow = getStandardDeliveryWindow();
+  const priorityWindow = getPriorityDeliveryWindow();
 
   const shippingFee = getStandardShippingFee(activeBundle, currency);
   const subtotal =
@@ -154,8 +162,18 @@ export function CheckoutDrawer({
                 Your Holiday Bag
               </h2>
               <p className="text-[11px] text-amberGlow-300 mt-1 font-medium">
-                Tracked delivery — arrives{" "}
-                {getStandardDeliveryWindow().label} ({currencyMeta.deliveryEta})
+                {deliveryStatus.mode === "standard" && (
+                  <>
+                    Tracked delivery — arrives {standardWindow.label} (
+                    {currencyMeta.deliveryEta})
+                  </>
+                )}
+                {deliveryStatus.mode === "priority-only" && (
+                  <>Priority dispatch — arrives {priorityWindow.label}</>
+                )}
+                {deliveryStatus.mode === "after-christmas" && (
+                  <>Tracked delivery — arrives after Christmas</>
+                )}
               </p>
             </div>
           </div>

@@ -8,7 +8,11 @@ import {
   FAQS,
   PRODUCT_CONFIG,
 } from "@/config/product";
-import { getStandardDeliveryWindow } from "@/lib/delivery";
+import {
+  getDeliveryStatus,
+  getPriorityDeliveryWindow,
+  getStandardDeliveryWindow,
+} from "@/lib/delivery";
 import { cn } from "@/lib/utils";
 
 interface FaqSectionProps {
@@ -19,6 +23,9 @@ interface FaqSectionProps {
 export function FaqSection({ currency, onClaimNow }: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const currencyMeta = CURRENCIES[currency];
+  const deliveryStatus = getDeliveryStatus();
+  const standardWindow = getStandardDeliveryWindow();
+  const priorityWindow = getPriorityDeliveryWindow();
 
   return (
     <section id="faq" className="py-16 lg:py-20 bg-white">
@@ -84,9 +91,26 @@ export function FaqSection({ currency, onClaimNow }: FaqSectionProps) {
                 Try CozyGlow™ on your mantel or nightstand for a full 30 days. Tracked holiday delivery via{" "}
                 <span className="text-amberGlow-300 font-semibold">
                   {currencyMeta.courierLabel}
-                </span>{" "}
-                ({currencyMeta.deliveryEta}) — an order placed today arrives{" "}
-                {getStandardDeliveryWindow().label}. If you aren&rsquo;t completely enchanted by the chimney mist glow, email{" "}
+                </span>
+                {deliveryStatus.mode === "standard" && (
+                  <>
+                    {" "}({currencyMeta.deliveryEta}) — an order placed today
+                    arrives {standardWindow.label}.
+                  </>
+                )}
+                {deliveryStatus.mode === "priority-only" && (
+                  <>
+                    {" "}with Priority dispatch (6–10 business days) — an order
+                    placed today arrives {priorityWindow.label}.
+                  </>
+                )}
+                {deliveryStatus.mode === "after-christmas" && (
+                  <>
+                    {" "}({currencyMeta.deliveryEta}). Orders placed now arrive
+                    after Christmas.
+                  </>
+                )}{" "}
+                If you aren&rsquo;t completely enchanted by the chimney mist glow, email{" "}
                 <span className="underline">{PRODUCT_CONFIG.supportEmail}</span> for a hassle-free refund.
               </p>
             </div>
